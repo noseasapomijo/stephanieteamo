@@ -1,0 +1,1372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nursing Abbreviations — Flashcards Trainer</title>
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --panel:#111a2e;
+      --panel2:#0f1628;
+      --text:#e9eefc;
+      --muted:#a9b4d6;
+      --accent:#7aa2ff;
+      --good:#3ddc97;
+      --bad:#ff5c7a;
+      --warn:#ffd166;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(900px 500px at 20% 0%, rgba(122,162,255,.25), transparent 60%),
+                  radial-gradient(800px 500px at 90% 10%, rgba(61,220,151,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+    }
+    .app{
+      width:min(1100px, 100%);
+      display:grid;
+      grid-template-columns: 1.25fr .95fr;
+      gap:18px;
+    }
+    @media (max-width: 980px){
+      .app{grid-template-columns:1fr}
+    }
+    .card, .side{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    header{
+      padding:18px 18px 10px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+    h1{
+      font-size:18px;
+      margin:0 0 4px 0;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.35;
+    }
+    .pillrow{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end;}
+    .pill{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(122,162,255,.12);
+      border: 1px solid rgba(122,162,255,.25);
+      color: var(--text);
+      user-select:none;
+      white-space:nowrap;
+    }
+    .pill.good{background: rgba(61,220,151,.12); border-color: rgba(61,220,151,.25);}
+    .pill.bad{background: rgba(255,92,122,.12); border-color: rgba(255,92,122,.25);}
+    .pill.warn{background: rgba(255,209,102,.12); border-color: rgba(255,209,102,.25);}
+    .main{
+      padding:14px 18px 18px;
+    }
+
+    /* Flashcard */
+    .flash{
+      background: linear-gradient(180deg, rgba(17,26,46,.85), rgba(15,22,40,.85));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: calc(var(--radius) - 4px);
+      padding:18px;
+      min-height: 360px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:14px;
+      position:relative;
+      overflow:hidden;
+    }
+    .flash::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(500px 280px at 20% 0%, rgba(122,162,255,.18), transparent 60%),
+                  radial-gradient(500px 280px at 90% 20%, rgba(61,220,151,.10), transparent 65%);
+      pointer-events:none;
+    }
+    .flash > *{position:relative}
+    .qarea{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      flex:1;
+      padding:10px 6px;
+    }
+    .label{
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.2px;
+      text-transform:uppercase;
+    }
+    .big{
+      font-size:42px;
+      font-weight:800;
+      letter-spacing:.4px;
+      line-height:1.05;
+      word-break:break-word;
+    }
+    .meaning{
+      font-size:22px;
+      font-weight:650;
+      line-height:1.2;
+      word-break:break-word;
+    }
+    .tags{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .tag{
+      font-size:12px;
+      padding:5px 9px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+    }
+    .controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    button, select, input[type="text"]{
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 12px;
+      padding:10px 12px;
+      font-size:14px;
+      outline:none;
+    }
+    button{
+      cursor:pointer;
+      transition: transform .06s ease, background .15s ease, border-color .15s ease;
+    }
+    button:hover{background: rgba(255,255,255,.09)}
+    button:active{transform: translateY(1px)}
+    button.primary{
+      background: rgba(122,162,255,.18);
+      border-color: rgba(122,162,255,.35);
+    }
+    button.good{
+      background: rgba(61,220,151,.18);
+      border-color: rgba(61,220,151,.35);
+    }
+    button.bad{
+      background: rgba(255,92,122,.18);
+      border-color: rgba(255,92,122,.35);
+    }
+    button.ghost{
+      background: transparent;
+      border-color: rgba(255,255,255,.14);
+    }
+    .row{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    .row > *{flex: 1}
+    .row .tight{flex:0 0 auto}
+    .answerBox{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .answerBox input{
+      width:min(520px, 100%);
+      background: rgba(255,255,255,.05);
+    }
+    .hint{
+      color: var(--muted);
+      font-size:13px;
+      text-align:center;
+      line-height:1.35;
+    }
+    .feedback{
+      margin-top:6px;
+      text-align:center;
+      font-size:14px;
+      min-height:22px;
+      color:var(--muted);
+    }
+    .feedback.ok{color: var(--good)}
+    .feedback.no{color: var(--bad)}
+    .feedback.warn{color: var(--warn)}
+
+    /* Side panel */
+    .side header{padding-bottom:14px}
+    .side .main{padding-top:0}
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+    }
+    .box{
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+      padding:12px;
+    }
+    .box h3{
+      margin:0 0 6px;
+      font-size:13px;
+      color: var(--muted);
+      font-weight:700;
+      letter-spacing:.2px;
+      text-transform:uppercase;
+    }
+    .box .bigstat{
+      font-size:24px;
+      font-weight:800;
+    }
+    .small{
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.35;
+    }
+    .list{
+      max-height:220px;
+      overflow:auto;
+      padding-right:6px;
+    }
+    .item{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      justify-content:space-between;
+      padding:10px 10px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.04);
+      margin-bottom:8px;
+    }
+    .item b{font-size:13px}
+    .item span{color:var(--muted); font-size:12px}
+    .footer{
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+    }
+    .sep{
+      height:1px;
+      background: rgba(255,255,255,.10);
+      margin: 12px 0;
+    }
+    .danger{
+      background: rgba(255,92,122,.12);
+      border-color: rgba(255,92,122,.25);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <!-- MAIN FLASHCARD AREA -->
+    <section class="card">
+      <header>
+        <div>
+          <h1>NIU Nursing Abbreviations — Flashcards</h1>
+          <p class="sub">
+            Built for fast memorization: flip, type, multiple-choice, and spaced repetition.
+            <br/>Hotkeys: <span class="kbd">Space</span> flip / reveal, <span class="kbd">Enter</span> submit, <span class="kbd">→</span> next.
+          </p>
+        </div>
+        <div class="pillrow">
+          <div class="pill" id="modePill">Mode: Spaced</div>
+          <div class="pill good" id="duePill">Due now: 0</div>
+          <div class="pill warn" id="streakPill">Streak: 0</div>
+        </div>
+      </header>
+
+      <div class="main">
+        <div class="flash" id="flash">
+          <div class="qarea">
+            <div class="label" id="promptLabel">Prompt</div>
+            <div class="big" id="frontText">Loading…</div>
+            <div class="meaning" id="backText" style="display:none;">—</div>
+            <div class="tags" id="tagRow"></div>
+          </div>
+
+          <div id="typeArea" style="display:none;">
+            <div class="answerBox">
+              <input id="answerInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type the answer…" />
+              <button class="primary" id="submitBtn">Submit</button>
+            </div>
+            <div class="hint" id="typeHint">Tip: be close — we accept minor punctuation/case differences.</div>
+          </div>
+
+          <div id="mcArea" style="display:none;">
+            <div class="hint">Pick the correct answer:</div>
+            <div class="controls" id="mcButtons"></div>
+          </div>
+
+          <div class="feedback" id="feedback"></div>
+
+          <div class="controls">
+            <button class="ghost" id="flipBtn">Flip / Reveal</button>
+            <button class="ghost" id="prevBtn">Prev</button>
+            <button class="primary" id="nextBtn">Next</button>
+            <button class="good" id="easyBtn" title="I knew it easily">Easy</button>
+            <button class="warn" id="goodBtn" title="I knew it, but not instantly">Good</button>
+            <button class="bad" id="againBtn" title="I missed it / need soon">Again</button>
+          </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <div class="row">
+          <div class="tight">
+            <label class="label" style="display:block;margin:0 0 6px;">Study mode</label>
+            <select id="modeSelect">
+              <option value="spaced" selected>Spaced repetition (recommended)</option>
+              <option value="flip">Flip cards</option>
+              <option value="type">Type the answer</option>
+              <option value="mc">Multiple choice</option>
+              <option value="random">Random drill (mixed)</option>
+            </select>
+          </div>
+
+          <div class="tight">
+            <label class="label" style="display:block;margin:0 0 6px;">Direction</label>
+            <select id="directionSelect">
+              <option value="abbr2def" selected>Abbreviation → Meaning</option>
+              <option value="def2abbr">Meaning → Abbreviation</option>
+              <option value="mix">Mix</option>
+            </select>
+          </div>
+
+          <div class="tight">
+            <label class="label" style="display:block;margin:0 0 6px;">Filter</label>
+            <select id="tagFilter">
+              <option value="all" selected>All cards</option>
+              <option value="units">Units</option>
+              <option value="symbols">Symbols</option>
+              <option value="vitals">Vitals/Assessment</option>
+              <option value="labs">Labs/Tests</option>
+              <option value="resp">Respiratory</option>
+              <option value="cardio">Cardio</option>
+              <option value="neuro">Neuro</option>
+              <option value="gi">GI</option>
+              <option value="gu">GU</option>
+              <option value="ortho">Ortho/Mobility</option>
+              <option value="orders">Orders/Timing</option>
+              <option value="meds">Meds/Routes</option>
+            </select>
+          </div>
+
+          <div class="tight">
+            <label class="label" style="display:block;margin:0 0 6px;">Shuffle</label>
+            <button id="shuffleBtn">Shuffle deck</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SIDE PANEL -->
+    <aside class="side">
+      <header>
+        <div>
+          <h1>Coach panel (a.k.a. “I got you, babe”)</h1>
+          <p class="sub">Stats + controls. Everything saves automatically to this browser.</p>
+        </div>
+      </header>
+
+      <div class="main">
+        <div class="grid">
+          <div class="box">
+            <h3>Deck</h3>
+            <div class="bigstat" id="deckCount">0</div>
+            <div class="small">cards loaded (after filter)</div>
+          </div>
+
+          <div class="box">
+            <h3>Accuracy</h3>
+            <div class="bigstat" id="accStat">—</div>
+            <div class="small">based on answers this session</div>
+          </div>
+
+          <div class="box">
+            <h3>Today</h3>
+            <div class="bigstat" id="todayStat">—</div>
+            <div class="small">reviews done / due</div>
+          </div>
+
+          <div class="box">
+            <h3>Best streak</h3>
+            <div class="bigstat" id="bestStreak">0</div>
+            <div class="small">your longest correct streak</div>
+          </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <div class="box">
+          <h3>Hard cards (keep showing up)</h3>
+          <div class="list" id="hardList"></div>
+          <div class="small">These are the ones you’ve missed the most (all-time).</div>
+        </div>
+
+        <div class="footer">
+          <button class="danger" id="resetProgressBtn">Reset progress</button>
+          <button id="exportBtn">Export progress</button>
+          <button id="importBtn">Import progress</button>
+          <input id="importFile" type="file" accept="application/json" style="display:none;" />
+        </div>
+
+        <p class="small" style="margin-top:12px;">
+          Want to add more terms later? You can edit the <span class="kbd">CARDS</span> array in the code (search for it).
+        </p>
+      </div>
+    </aside>
+  </div>
+
+<script>
+/* =========================
+   1) CARD DATASET (from your photos)
+   ========================= */
+const CARDS = [
+  // Units of Measure
+  {front:"c", back:"cup", tags:["units"]},
+  {front:"cm", back:"centimeters", tags:["units"]},
+  {front:"dr", back:"drams", tags:["units"]},
+  {front:"fl", back:"fluid", tags:["units"]},
+  {front:"ft", back:"foot", tags:["units"]},
+  {front:"g", back:"grams", tags:["units"]},
+  {front:"gal", back:"gallon", tags:["units"]},
+  {front:"gl", back:"glass", tags:["units"]},
+  {front:"gr", back:"grains", tags:["units"]},
+  {front:"gt", back:"drop", tags:["units"]},
+  {front:"gtt", back:"drops", tags:["units"]},
+  {front:"in", back:"inches", tags:["units"]},
+  {front:"kg", back:"kilograms", tags:["units"]},
+  {front:"L", back:"liters", tags:["units"]},
+  {front:"lb", back:"pound", tags:["units"]},
+  {front:"m", back:"meters", tags:["units"]},
+  {front:"mcg", back:"micrograms", tags:["units"]},
+  {front:"mEq", back:"milliequivalent", tags:["units"]},
+  {front:"mg", back:"milligrams", tags:["units"]},
+  {front:"mL", back:"milliliters", tags:["units"]},
+  {front:"mm", back:"millimeters", tags:["units"]},
+  {front:"oz", back:"ounce", tags:["units"]},
+  {front:"pt", back:"pint", tags:["units"]},
+  {front:"qt", back:"quart", tags:["units"]},
+  {front:"tbsp", back:"tablespoons", tags:["units"]},
+  {front:"tsp", back:"teaspoons", tags:["units"]},
+
+  // Symbols / quick notation
+  {front:"ā", back:"before (ante)", tags:["symbols","orders"]},
+  {front:"@", back:"at", tags:["symbols","orders"]},
+  {front:"c̄", back:"with", tags:["symbols"]},
+  {front:"s̄", back:"without", tags:["symbols"]},
+  {front:"2°", back:"secondary", tags:["symbols"]},
+  {front:">", back:"greater than", tags:["symbols"]},
+  {front:"<", back:"less than", tags:["symbols"]},
+  {front:"↓", back:"decrease", tags:["symbols"]},
+  {front:"↑", back:"increase", tags:["symbols"]},
+  {front:"Δ", back:"change", tags:["symbols"]},
+
+  // A
+  {front:"abd", back:"abdomen", tags:["assessment","gi"]},
+  {front:"ABG", back:"arterial blood gas", tags:["labs","resp"]},
+  {front:"ac", back:"before meals (ante cibum)", tags:["orders"]},
+  {front:"ADL", back:"activities of daily living", tags:["ortho"]},
+  {front:"ADH", back:"antidiuretic hormone", tags:["labs"]},
+  {front:"ad lib", back:"as desired", tags:["orders"]},
+  {front:"ADA", back:"American Diabetic Association", tags:["labs"]},
+  {front:"AKA", back:"above the knee amputation", tags:["ortho"]},
+  {front:"AMA", back:"against medical advice", tags:["orders"]},
+  {front:"A&O", back:"alert and oriented", tags:["neuro","assessment"]},
+  {front:"A&O x3", back:"alert and oriented to person, place, and time", tags:["neuro","assessment"]},
+  {front:"AROM", back:"active range of motion", tags:["ortho"]},
+  {front:"ASA", back:"aspirin", tags:["meds"]},
+  {front:"ASAP", back:"as soon as possible", tags:["orders"]},
+
+  // B
+  {front:"bid", back:"twice a day", tags:["orders"]},
+  {front:"bilat", back:"bilateral", tags:["assessment","ortho"]},
+  {front:"BIPAP", back:"bi-level positive airway pressure", tags:["resp"]},
+  {front:"BKA", back:"below the knee amputation", tags:["ortho"]},
+  {front:"BLE", back:"bilateral lower extremities", tags:["assessment","ortho"]},
+  {front:"BM", back:"bowel movement", tags:["gi"]},
+  {front:"BP", back:"blood pressure", tags:["vitals"]},
+  {front:"BPH", back:"benign prostatic hypertrophy", tags:["gu"]},
+  {front:"BR", back:"bed rest", tags:["orders","ortho"]},
+  {front:"BRP", back:"bathroom privileges", tags:["orders"]},
+  {front:"BS", back:"blood sugar or bowel sounds", tags:["vitals","gi","labs"]},
+  {front:"BSA", back:"body surface area", tags:["assessment"]},
+  {front:"BUE", back:"bilateral upper extremities", tags:["assessment","ortho"]},
+  {front:"BUN", back:"blood urea nitrogen", tags:["labs"]},
+
+  // C
+  {front:"CA", back:"cancer", tags:["assessment"]},
+  {front:"CABG", back:"coronary artery bypass graft", tags:["cardio"]},
+  {front:"cap", back:"capsule", tags:["meds"]},
+  {front:"CAD", back:"coronary artery disease", tags:["cardio"]},
+  {front:"CAT", back:"computerized axial tomography", tags:["labs"]},
+  {front:"cath", back:"catheter", tags:["gu"]},
+  {front:"CBC", back:"complete blood count", tags:["labs"]},
+  {front:"CBI", back:"continuous bladder irrigation", tags:["gu"]},
+  {front:"CBR", back:"complete bed rest", tags:["orders","ortho"]},
+  {front:"CCU", back:"coronary care unit", tags:["cardio"]},
+  {front:"CF", back:"cystic fibrosis", tags:["resp"]},
+  {front:"chemo", back:"chemotherapy", tags:["meds"]},
+  {front:"CHF", back:"congestive heart failure", tags:["cardio"]},
+  {front:"chole", back:"cholecystectomy", tags:["gi"]},
+  {front:"CMS", back:"circulation, motion, and sensation", tags:["assessment","ortho"]},
+  {front:"CNS", back:"central nervous system", tags:["neuro"]},
+  {front:"CO", back:"cardiac output", tags:["cardio"]},
+  {front:"c/o", back:"complains of", tags:["assessment"]},
+  {front:"COPD", back:"chronic obstructive pulmonary disease", tags:["resp"]},
+  {front:"CP", back:"cerebral palsy", tags:["neuro"]},
+  {front:"CPAP", back:"continuous positive airway pressure", tags:["resp"]},
+  {front:"CPK", back:"creatinine phosphokinase", tags:["labs"]},
+  {front:"CPR", back:"cardiopulmonary resuscitation", tags:["cardio"]},
+  {front:"CSF", back:"cerebrospinal fluid", tags:["neuro","labs"]},
+  {front:"CVA", back:"cerebrovascular accident", tags:["neuro"]},
+  {front:"CVP", back:"central venous pressure", tags:["cardio","vitals"]},
+  {front:"CXR", back:"chest x-ray", tags:["resp","labs"]},
+
+  // D
+  {front:"DB&C", back:"deep breathe and cough", tags:["resp"]},
+  {front:"D&C", back:"dilation and curettage", tags:["gi"]},
+  {front:"DM", back:"diabetes mellitus", tags:["labs"]},
+  {front:"DNR", back:"do not resuscitate", tags:["orders"]},
+  {front:"DOA", back:"dead on arrival", tags:["assessment"]},
+  {front:"DOB", back:"date of birth", tags:["orders"]},
+  {front:"DOE", back:"dyspnea on exertion", tags:["resp"]},
+  {front:"drng", back:"drainage", tags:["assessment"]},
+  {front:"DRG", back:"diagnosis related group", tags:["orders"]},
+  {front:"drsg", back:"dressing", tags:["orders"]},
+  {front:"DVT", back:"deep vein thrombosis", tags:["cardio"]},
+  {front:"Dx", back:"diagnosis", tags:["orders"]},
+
+  // E
+  {front:"EC", back:"enteric coated", tags:["meds"]},
+  {front:"ECG/EKG", back:"electrocardiogram", tags:["cardio","labs"]},
+  {front:"EEG", back:"electroencephalogram", tags:["neuro","labs"]},
+  {front:"EMT", back:"emergency medical technician", tags:["orders"]},
+  {front:"EMS", back:"emergency medical services", tags:["orders"]},
+  {front:"EENT", back:"eyes, ears, nose, and throat", tags:["assessment"]},
+  {front:"ETA", back:"estimated time of arrival", tags:["orders"]},
+  {front:"ETOH", back:"alcohol", tags:["assessment"]},
+  {front:"ETT", back:"endotracheal tube", tags:["resp"]},
+
+  // F/G
+  {front:"FOB", back:"foot of bed", tags:["orders"]},
+  {front:"f/u", back:"follow up", tags:["orders"]},
+  {front:"FWB", back:"full weight bearing", tags:["ortho"]},
+  {front:"Fx", back:"fracture", tags:["ortho"]},
+  {front:"GB", back:"gallbladder", tags:["gi"]},
+  {front:"GCS", back:"Glasgow coma scale", tags:["neuro","assessment"]},
+  {front:"GERD", back:"gastroesophageal reflux disease", tags:["gi"]},
+  {front:"GFR", back:"glomerular filtration rate", tags:["labs","gu"]},
+  {front:"GI", back:"gastrointestinal", tags:["gi"]},
+  {front:"G-tube", back:"gastrostomy tube", tags:["gi"]},
+  {front:"GU", back:"genitourinary", tags:["gu"]},
+  {front:"GYN", back:"gynecology", tags:["gu"]},
+
+  // H
+  {front:"h", back:"hour", tags:["orders"]},
+  {front:"H/A", back:"headache", tags:["assessment"]},
+  {front:"hct", back:"hematocrit", tags:["labs"]},
+  {front:"hgb", back:"hemoglobin", tags:["labs"]},
+  {front:"H&H", back:"hemoglobin and hematocrit", tags:["labs"]},
+  {front:"HOB", back:"head of bed", tags:["orders"]},
+  {front:"H&P", back:"history and physical", tags:["orders"]},
+  {front:"HR", back:"heart rate", tags:["vitals","cardio"]},
+  {front:"ht", back:"height", tags:["vitals"]},
+  {front:"HTN", back:"hypertension", tags:["cardio"]},
+  {front:"hypo-", back:"low (used as a prefix)", tags:["symbols","assessment"]},
+  {front:"hyper-", back:"high (used as a prefix)", tags:["symbols","assessment"]},
+
+  // I/J/K/L
+  {front:"ID", back:"intradermal", tags:["meds","routes"]},
+  {front:"ICP", back:"intracranial pressure", tags:["neuro","vitals"]},
+  {front:"ICU", back:"intensive care unit", tags:["orders"]},
+  {front:"I&D", back:"incision and drainage", tags:["orders"]},
+  {front:"IDDM", back:"insulin dependent diabetes mellitus", tags:["labs"]},
+  {front:"IM", back:"intramuscular", tags:["meds","routes"]},
+  {front:"inj", back:"injection", tags:["meds"]},
+  {front:"I&O", back:"intake and output", tags:["assessment"]},
+  {front:"IS", back:"incentive spirometer", tags:["resp"]},
+  {front:"IUD", back:"intrauterine device", tags:["gu"]},
+  {front:"IV", back:"intravenous", tags:["meds","routes"]},
+  {front:"IVP", back:"intravenous push or intravenous pyelogram", tags:["meds","routes","labs"]},
+  {front:"IVPB", back:"intravenous piggyback", tags:["meds","routes"]},
+  {front:"JVD", back:"jugular venous distention", tags:["cardio","assessment"]},
+  {front:"JP", back:"Jackson Pratt", tags:["orders"]},
+  {front:"K+", back:"potassium", tags:["labs"]},
+  {front:"KCl", back:"potassium chloride", tags:["meds","labs"]},
+  {front:"KUB", back:"kidneys, ureters, bladder", tags:["gu"]},
+  {front:"KVO", back:"keep vein open", tags:["orders","meds"]},
+  {front:"Lap", back:"laparotomy", tags:["gi"]},
+
+  // L/M/N
+  {front:"LLE", back:"left lower extremity", tags:["assessment","ortho"]},
+  {front:"LLL", back:"left lower lobe", tags:["resp"]},
+  {front:"LLQ", back:"left lower quadrant", tags:["gi","assessment"]},
+  {front:"LMP", back:"last menstrual period", tags:["gu"]},
+  {front:"LOC", back:"level of consciousness", tags:["neuro","assessment"]},
+  {front:"LP", back:"lumbar puncture", tags:["neuro","labs"]},
+  {front:"LUE", back:"left upper extremity", tags:["assessment","ortho"]},
+  {front:"LUL", back:"left upper lobe", tags:["resp"]},
+  {front:"LUQ", back:"left upper quadrant", tags:["gi","assessment"]},
+  {front:"M.A.E.", back:"moves all extremities", tags:["neuro","assessment"]},
+  {front:"MAP", back:"mean arterial pressure", tags:["vitals","cardio"]},
+  {front:"MCL", back:"midclavicular line", tags:["assessment"]},
+  {front:"MI", back:"myocardial infarction", tags:["cardio"]},
+  {front:"min", back:"minute", tags:["orders"]},
+  {front:"MMR", back:"measles, mumps, rubella", tags:["meds"]},
+  {front:"MOM", back:"milk of Magnesia", tags:["meds"]},
+  {front:"MRI", back:"magnetic resonance imager", tags:["labs"]},
+  {front:"MRSA", back:"methicillin-resistant staph aureus", tags:["labs"]},
+  {front:"MVA", back:"motor vehicle accident", tags:["assessment"]},
+  {front:"MVP", back:"mitral valve prolapse", tags:["cardio"]},
+  {front:"Na+", back:"sodium", tags:["labs"]},
+  {front:"N/A", back:"not applicable", tags:["orders"]},
+  {front:"NaCl", back:"sodium chloride", tags:["meds","labs"]},
+  {front:"nc", back:"nasal cannula", tags:["resp"]},
+  {front:"NG", back:"nasogastric", tags:["gi"]},
+  {front:"NH", back:"nursing home", tags:["orders"]},
+  {front:"NIDDM", back:"non-insulin dependent diabetes mellitus", tags:["labs"]},
+  {front:"NKA", back:"no known allergies", tags:["assessment"]},
+  {front:"NPO", back:"nothing by mouth", tags:["orders"]},
+  {front:"NS", back:"normal saline", tags:["meds"]},
+  {front:"NSR", back:"normal sinus rhythm", tags:["cardio"]},
+
+  // N/O/P/R/S/T/U/V/W
+  {front:"N&V", back:"nausea and vomiting", tags:["gi"]},
+  {front:"NWB", back:"non weight bearing", tags:["ortho"]},
+  {front:"O₂", back:"oxygen", tags:["resp"]},
+  {front:"obs", back:"observation", tags:["orders"]},
+  {front:"OD", back:"overdose", tags:["assessment"]},
+  {front:"ODT", back:"oral disintegrating tablet", tags:["meds"]},
+  {front:"oint", back:"ointment", tags:["meds"]},
+  {front:"OOB", back:"out of bed", tags:["orders","ortho"]},
+  {front:"O&P", back:"ova and parasites", tags:["labs"]},
+  {front:"OR", back:"operating room", tags:["orders"]},
+  {front:"ORIF", back:"open reduction internal fixation", tags:["ortho"]},
+  {front:"orient x3", back:"oriented to person, place, and time", tags:["neuro","assessment"]},
+  {front:"O₂Sat", back:"oxygen saturation", tags:["resp","vitals"]},
+  {front:"OTC", back:"over the counter", tags:["meds"]},
+  {front:"OT", back:"occupational therapy", tags:["ortho"]},
+  {front:"p", back:"after (post)", tags:["symbols","orders"]},
+  {front:"PACU", back:"post anesthesia care unit", tags:["orders"]},
+  {front:"pc", back:"after meals (post cibum)", tags:["orders"]},
+  {front:"PCT", back:"patient care technician", tags:["orders"]},
+  {front:"PE", back:"pulmonary embolism / physical exam", tags:["resp","assessment"]},
+  {front:"PEEP", back:"positive end expiratory pressure", tags:["resp"]},
+  {front:"per", back:"by", tags:["symbols"]},
+  {front:"PERRLA", back:"pupils equal, round, react to light & accommodation", tags:["neuro","assessment"]},
+  {front:"pm", back:"after noon (post meridian)", tags:["orders"]},
+  {front:"PMH", back:"past medical history", tags:["assessment"]},
+  {front:"PMI", back:"point of maximum impulse", tags:["cardio","assessment"]},
+  {front:"po", back:"by mouth (per os)", tags:["meds","routes"]},
+  {front:"pr", back:"per rectal", tags:["meds","routes"]},
+  {front:"prn", back:"as needed (pro re nata)", tags:["orders"]},
+  {front:"PROM", back:"passive range of motion", tags:["ortho"]},
+  {front:"Pt", back:"patient", tags:["orders"]},
+  {front:"PTA", back:"prior to arrival", tags:["orders"]},
+  {front:"PT", back:"prothrombin time", tags:["labs"]},
+  {front:"PTT", back:"partial prothrombin time", tags:["labs"]},
+  {front:"PVC", back:"premature ventricular contraction", tags:["cardio"]},
+  {front:"PVD", back:"peripheral vascular disease", tags:["cardio"]},
+  {front:"PWB", back:"partial weight bearing", tags:["ortho"]},
+  {front:"q", back:"every", tags:["orders"]},
+  {front:"q1h", back:"every 1 hour (q2h = every 2 hours, etc.)", tags:["orders"]},
+  {front:"qh", back:"every hour", tags:["orders"]},
+  {front:"qid", back:"four times a day", tags:["orders"]},
+  {front:"qs", back:"quantity sufficient", tags:["orders"]},
+  {front:"RA", back:"room air", tags:["resp"]},
+  {front:"RBC", back:"red blood count", tags:["labs"]},
+  {front:"RICE", back:"rest, ice, compression, and elevation", tags:["ortho"]},
+  {front:"RLE", back:"right lower extremity", tags:["assessment","ortho"]},
+  {front:"RLL", back:"right lower lobe", tags:["resp"]},
+  {front:"RLQ", back:"right lower quadrant", tags:["gi","assessment"]},
+  {front:"RML", back:"right middle lobe", tags:["resp"]},
+  {front:"r/o", back:"rule out", tags:["orders"]},
+  {front:"ROM", back:"range of motion", tags:["ortho"]},
+  {front:"RR", back:"respiratory rate", tags:["vitals","resp"]},
+  {front:"RT", back:"respiratory therapy", tags:["resp"]},
+  {front:"RUE", back:"right upper extremity", tags:["assessment","ortho"]},
+  {front:"RUL", back:"right upper lobe", tags:["resp"]},
+  {front:"RUQ", back:"right upper quadrant", tags:["gi","assessment"]},
+  {front:"Rx", back:"prescription or treatment", tags:["orders","meds"]},
+  {front:"SaO₂", back:"oxygen saturation", tags:["resp","vitals"]},
+  {front:"SBP", back:"systolic blood pressure", tags:["vitals"]},
+
+  {front:"SOB", back:"shortness of breath", tags:["resp"]},
+  {front:"sol", back:"solution", tags:["meds"]},
+  {front:"S/P", back:"status post", tags:["orders"]},
+  {front:"SpO₂", back:"pulse oxygen saturation", tags:["resp","vitals"]},
+  {front:"Subq", back:"subcutaneous", tags:["meds","routes"]},
+  {front:"SR", back:"sustained release / sinus rhythm", tags:["meds","cardio"]},
+  {front:"S/S", back:"signs and symptoms", tags:["assessment"]},
+  {front:"ST", back:"sinus tachycardia", tags:["cardio"]},
+  {front:"stat", back:"immediately", tags:["orders"]},
+  {front:"supp", back:"suppository", tags:["meds"]},
+  {front:"T", back:"temperature", tags:["vitals"]},
+  {front:"T1DM", back:"type 1 diabetes mellitus", tags:["labs"]},
+  {front:"T2DM", back:"type 2 diabetes mellitus", tags:["labs"]},
+  {front:"tab", back:"tablet", tags:["meds"]},
+  {front:"TB", back:"tuberculosis", tags:["resp"]},
+  {front:"T&C", back:"type and cross match", tags:["labs"]},
+  {front:"TIA", back:"transient ischemic attack", tags:["neuro"]},
+  {front:"tid", back:"three times a day", tags:["orders"]},
+  {front:"TJC", back:"The Joint Commission", tags:["orders"]},
+  {front:"TKO", back:"to keep open", tags:["orders"]},
+  {front:"TO", back:"telephone order", tags:["orders"]},
+  {front:"TPN", back:"total parenteral nutrition", tags:["gi","orders"]},
+  {front:"TSH", back:"thyroid stimulating hormone", tags:["labs"]},
+  {front:"TURP", back:"transurethral resection prostate", tags:["gu"]},
+  {front:"TWB", back:"total weight bearing", tags:["ortho"]},
+  {front:"TWE", back:"tap water enema", tags:["gi"]},
+  {front:"UA", back:"urinalysis", tags:["labs","gu"]},
+  {front:"URI", back:"upper respiratory infection", tags:["resp"]},
+  {front:"US", back:"ultrasound", tags:["labs"]},
+  {front:"UTI", back:"urinary tract infection", tags:["gu"]},
+  {front:"V-fib", back:"ventricular fibrillation", tags:["cardio"]},
+  {front:"VO", back:"verbal orders", tags:["orders"]},
+  {front:"VS", back:"vital signs", tags:["vitals"]},
+  {front:"V-tach", back:"ventricular tachycardia", tags:["cardio"]},
+  {front:"WBC", back:"white blood count", tags:["labs"]},
+  {front:"w/c", back:"wheelchair", tags:["ortho"]},
+  {front:"W&D", back:"warm and dry", tags:["assessment"]},
+  {front:"WNL", back:"within normal limits", tags:["assessment"]},
+  {front:"wt", back:"weight", tags:["vitals"]},
+  {front:"y/o", back:"year old", tags:["orders"]}
+];
+
+/* =========================
+   2) SIMPLE SPACED REPETITION (SM-2-ish)
+   Stored per-card in localStorage:
+   - ef (easiness factor)
+   - intervalDays
+   - due (timestamp)
+   - seen, correct, wrong
+   ========================= */
+const STORAGE_KEY = "niu_nursing_flashcards_v1";
+const SESSION_KEY  = "niu_nursing_flashcards_session_v1";
+
+function now(){ return Date.now(); }
+function dayMs(d){ return d * 24 * 60 * 60 * 1000; }
+
+function defaultProgress(){
+  const obj = {};
+  CARDS.forEach((c, idx) => {
+    obj[idx] = { ef: 2.5, interval: 0, due: 0, seen: 0, correct: 0, wrong: 0 };
+  });
+  return obj;
+}
+
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultProgress();
+    const parsed = JSON.parse(raw);
+    // Ensure all cards exist (if you add more later)
+    CARDS.forEach((c, idx) => {
+      if(!parsed[idx]) parsed[idx] = { ef: 2.5, interval: 0, due: 0, seen: 0, correct: 0, wrong: 0 };
+    });
+    return parsed;
+  }catch{
+    return defaultProgress();
+  }
+}
+function saveProgress(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+function loadSession(){
+  try{
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    return raw ? JSON.parse(raw) : { correct:0, wrong:0, streak:0, bestStreak:0 };
+  }catch{
+    return { correct:0, wrong:0, streak:0, bestStreak:0 };
+  }
+}
+function saveSession(){
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+}
+
+/* =========================
+   3) UTIL: normalize answers
+   ========================= */
+function normalize(s){
+  return (s ?? "")
+    .toString()
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g," ")
+    .replace(/[’‘]/g,"'")
+    .replace(/[“”]/g,'"')
+    .replace(/[().,;:]/g,"")
+    .replace(/\u00b2/g,"2") // subscript 2 -> 2
+    .replace(/\u2082/g,"2") // another subscript
+    .replace(/\u00b0/g,"°")
+    .replace(/\s*\/\s*/g,"/"); // keep slashes neat
+}
+function isClose(user, correct){
+  const a = normalize(user);
+  const b = normalize(correct);
+  if(a === b) return true;
+
+  // allow "and" vs "&"
+  const a2 = a.replace(/\band\b/g,"&");
+  const b2 = b.replace(/\band\b/g,"&");
+  if(a2 === b2) return true;
+
+  // allow commas optional in lists
+  if(a.replace(/,/g,"") === b.replace(/,/g,"")) return true;
+
+  // tiny typo tolerance: Levenshtein <= 2 for short answers
+  if(b.length <= 18){
+    return levenshtein(a, b) <= 2;
+  }
+  return false;
+}
+function levenshtein(a,b){
+  const m = a.length, n = b.length;
+  const dp = Array.from({length:m+1}, ()=>Array(n+1).fill(0));
+  for(let i=0;i<=m;i++) dp[i][0]=i;
+  for(let j=0;j<=n;j++) dp[0][j]=j;
+  for(let i=1;i<=m;i++){
+    for(let j=1;j<=n;j++){
+      const cost = a[i-1]===b[j-1] ? 0 : 1;
+      dp[i][j] = Math.min(
+        dp[i-1][j]+1,
+        dp[i][j-1]+1,
+        dp[i-1][j-1]+cost
+      );
+    }
+  }
+  return dp[m][n];
+}
+
+/* =========================
+   4) FILTERING + DECK LOGIC
+   ========================= */
+let progress = loadProgress();
+let session  = loadSession();
+
+let mode = "spaced";         // spaced | flip | type | mc | random
+let direction = "abbr2def";  // abbr2def | def2abbr | mix
+let tagFilter = "all";
+
+let deck = [];     // indices of CARDS after filter
+let pointer = 0;   // current position in deck
+let revealed = false;
+
+function cardPrompt(idx){
+  // choose direction for this card
+  let dir = direction;
+  if(dir === "mix"){
+    dir = Math.random() < 0.5 ? "abbr2def" : "def2abbr";
+  }
+  const c = CARDS[idx];
+  if(dir === "abbr2def") return { promptLabel:"Abbreviation", front:c.front, back:c.back, expect:c.back, dir };
+  return { promptLabel:"Meaning", front:c.back, back:c.front, expect:c.front, dir };
+}
+
+function buildDeck(){
+  deck = CARDS
+    .map((c,i)=>({c,i}))
+    .filter(({c}) => tagFilter === "all" ? true : (c.tags||[]).includes(tagFilter))
+    .map(({i}) => i);
+
+  // In spaced mode, prioritize due cards
+  if(mode === "spaced"){
+    const t = now();
+    const due = deck.filter(i => (progress[i].due || 0) <= t);
+    const notDue = deck.filter(i => (progress[i].due || 0) > t);
+
+    // Sort due by oldest due date first
+    due.sort((a,b) => (progress[a].due||0) - (progress[b].due||0));
+
+    // Keep deck = due first, then the rest
+    deck = [...due, ...notDue];
+  }
+
+  if(pointer >= deck.length) pointer = 0;
+  updateStatsUI();
+}
+
+function shuffleDeck(){
+  for(let i=deck.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  pointer = 0;
+  render();
+}
+
+function currentIndex(){
+  if(deck.length === 0) return null;
+  return deck[pointer % deck.length];
+}
+function next(){
+  if(deck.length === 0) return;
+  pointer = (pointer + 1) % deck.length;
+  revealed = false;
+  clearFeedback();
+  render();
+}
+function prev(){
+  if(deck.length === 0) return;
+  pointer = (pointer - 1 + deck.length) % deck.length;
+  revealed = false;
+  clearFeedback();
+  render();
+}
+
+/* =========================
+   5) REVIEW SCORING (Again/Good/Easy)
+   ========================= */
+function scheduleReview(idx, rating){
+  // rating: 0=Again, 1=Good, 2=Easy
+  const p = progress[idx];
+  p.seen++;
+
+  // Base: SM-2-ish updates
+  if(rating === 0){
+    p.wrong++;
+    p.interval = 0;
+    p.ef = Math.max(1.3, p.ef - 0.20);
+    p.due = now() + dayMs(0.02); // ~30 minutes
+  } else if(rating === 1){
+    p.correct++;
+    p.ef = Math.min(2.8, p.ef + 0.03);
+    p.interval = p.interval === 0 ? 1 : Math.round(p.interval * p.ef);
+    p.due = now() + dayMs(p.interval);
+  } else {
+    p.correct++;
+    p.ef = Math.min(2.9, p.ef + 0.08);
+    p.interval = p.interval === 0 ? 2 : Math.round(p.interval * (p.ef + 0.15));
+    p.due = now() + dayMs(p.interval);
+  }
+
+  saveProgress();
+  updateStatsUI();
+}
+
+/* =========================
+   6) UI HELPERS
+   ========================= */
+const el = (id)=>document.getElementById(id);
+
+function setMode(newMode){
+  mode = newMode;
+  el("modePill").textContent = `Mode: ${mode[0].toUpperCase()+mode.slice(1)}`;
+  buildDeck();
+  pointer = 0;
+  revealed = false;
+  clearFeedback();
+  render();
+}
+
+function setDirection(d){
+  direction = d;
+  revealed = false;
+  clearFeedback();
+  render();
+}
+
+function setTagFilter(t){
+  tagFilter = t;
+  buildDeck();
+  pointer = 0;
+  revealed = false;
+  clearFeedback();
+  render();
+}
+
+function showFeedback(msg, cls){
+  const f = el("feedback");
+  f.textContent = msg || "";
+  f.className = "feedback " + (cls || "");
+}
+function clearFeedback(){
+  showFeedback("", "");
+}
+
+function setReveal(state){
+  revealed = state;
+  el("backText").style.display = revealed ? "block" : "none";
+}
+
+function updateStatsUI(){
+  const t = now();
+  const dueNow = deck.filter(i => (progress[i].due||0) <= t).length;
+  el("duePill").textContent = `Due now: ${dueNow}`;
+  el("streakPill").textContent = `Streak: ${session.streak}`;
+
+  el("deckCount").textContent = deck.length.toString();
+
+  const total = session.correct + session.wrong;
+  const acc = total ? Math.round((session.correct/total)*100) : 0;
+  el("accStat").textContent = total ? `${acc}%` : "—";
+
+  const allDue = CARDS.filter((c,i)=> (progress[i].due||0) <= t).length;
+  const done = session.correct + session.wrong;
+  el("todayStat").textContent = `${done} / ${allDue}`;
+
+  el("bestStreak").textContent = session.bestStreak.toString();
+
+  // Hard list (all-time wrong counts)
+  const hard = CARDS
+    .map((c,i)=>({i, wrong: progress[i].wrong||0, seen: progress[i].seen||0}))
+    .filter(x=>x.seen>=3 && x.wrong>0)
+    .sort((a,b)=> b.wrong - a.wrong)
+    .slice(0,8);
+
+  const list = el("hardList");
+  list.innerHTML = hard.length ? "" : `<div class="small">Nothing scary yet. Keep going 💪</div>`;
+  hard.forEach(x=>{
+    const c = CARDS[x.i];
+    const div = document.createElement("div");
+    div.className="item";
+    div.innerHTML = `<div><b>${escapeHtml(c.front)}</b><br/><span>${escapeHtml(c.back)}</span></div>
+                     <div class="pill bad" style="margin-top:2px;">missed ${x.wrong}</div>`;
+    div.addEventListener("click", ()=>{
+      // jump to that card if it exists in current filtered deck
+      const pos = deck.indexOf(x.i);
+      if(pos !== -1){
+        pointer = pos;
+        revealed = false;
+        clearFeedback();
+        render();
+      }else{
+        // switch to all so it shows
+        el("tagFilter").value = "all";
+        setTagFilter("all");
+        pointer = deck.indexOf(x.i);
+        render();
+      }
+    });
+    list.appendChild(div);
+  });
+}
+
+function escapeHtml(s){
+  return (s ?? "").toString()
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+/* =========================
+   7) RENDER
+   ========================= */
+let current = null; // {idx, promptLabel, front, back, expect, dir}
+
+function render(){
+  const idx = currentIndex();
+  if(idx === null){
+    el("frontText").textContent = "No cards in this filter.";
+    el("backText").textContent = "";
+    el("tagRow").innerHTML = "";
+    el("typeArea").style.display = "none";
+    el("mcArea").style.display = "none";
+    setReveal(false);
+    return;
+  }
+
+  // In random mode, pick a random card each time you render
+  let pick = idx;
+  if(mode === "random"){
+    pick = deck[Math.floor(Math.random() * deck.length)];
+  }
+
+  current = { idx: pick, ...cardPrompt(pick) };
+
+  el("promptLabel").textContent = current.promptLabel;
+  el("frontText").textContent = current.front;
+  el("backText").textContent = current.back;
+
+  // tags
+  const tags = (CARDS[pick].tags || []);
+  el("tagRow").innerHTML = tags.map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join("");
+
+  // show/hide areas
+  const typeModes = (mode === "type" || mode === "spaced" || mode === "random");
+  const mcMode = (mode === "mc");
+  el("typeArea").style.display = typeModes ? "block" : "none";
+  el("mcArea").style.display = mcMode ? "block" : "none";
+
+  // In flip mode, hide typing & MC
+  if(mode === "flip"){
+    el("typeArea").style.display = "none";
+    el("mcArea").style.display = "none";
+  }
+
+  // Build MC options if needed
+  if(mcMode){
+    buildMultipleChoice();
+  } else {
+    el("mcButtons").innerHTML = "";
+  }
+
+  // reset input
+  el("answerInput").value = "";
+  setReveal(false);
+
+  updateStatsUI();
+}
+
+function buildMultipleChoice(){
+  const correct = current.expect;
+
+  // pick 3 distractors
+  const pool = deck.length ? deck : CARDS.map((_,i)=>i);
+  const options = new Set([correct]);
+
+  while(options.size < 4){
+    const randIdx = pool[Math.floor(Math.random() * pool.length)];
+    const c = CARDS[randIdx];
+    const distractor = (current.dir === "abbr2def") ? c.back : c.front;
+    if(normalize(distractor) !== normalize(correct)) options.add(distractor);
+  }
+
+  const arr = Array.from(options);
+  // shuffle
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+
+  const wrap = el("mcButtons");
+  wrap.innerHTML = "";
+  arr.forEach(text=>{
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.addEventListener("click", ()=>gradeAnswer(text));
+    wrap.appendChild(b);
+  });
+}
+
+/* =========================
+   8) GRADING + BUTTONS
+   ========================= */
+function gradeAnswer(userAnswer){
+  if(!current) return;
+
+  const correct = current.expect;
+  const ok = isClose(userAnswer, correct);
+
+  // reveal answer
+  setReveal(true);
+
+  if(ok){
+    session.correct++;
+    session.streak++;
+    session.bestStreak = Math.max(session.bestStreak, session.streak);
+    saveSession();
+
+    showFeedback("✅ Correct. Proud of you.", "ok");
+
+    // In spaced/random/type, auto-schedule as Good by default
+    if(mode === "spaced" || mode === "random" || mode === "type"){
+      scheduleReview(current.idx, 1);
+    }
+  }else{
+    session.wrong++;
+    session.streak = 0;
+    saveSession();
+
+    showFeedback(`❌ Not quite. Correct: “${correct}”`, "no");
+
+    if(mode === "spaced" || mode === "random" || mode === "type"){
+      scheduleReview(current.idx, 0);
+    }
+  }
+
+  updateStatsUI();
+}
+
+function revealOrFlip(){
+  // flip/reveal meaning
+  setReveal(!revealed);
+  if(revealed && (mode === "type" || mode === "spaced" || mode === "random")){
+    // gentle hint when revealing
+    showFeedback("Answer revealed — now hit Next, or rate it (Again/Good/Easy).", "warn");
+  } else {
+    clearFeedback();
+  }
+}
+
+function rate(r){
+  if(!current) return;
+  // require reveal to rate (avoids accidental taps)
+  if(!revealed){
+    showFeedback("Flip/reveal first, then rate it 🙂", "warn");
+    return;
+  }
+  scheduleReview(current.idx, r);
+  // streak logic: rating Again resets streak; Good/Easy keep it
+  if(r === 0){
+    session.streak = 0;
+    session.wrong++;
+  } else {
+    session.streak++;
+    session.correct++;
+    session.bestStreak = Math.max(session.bestStreak, session.streak);
+  }
+  saveSession();
+  updateStatsUI();
+  next();
+}
+
+/* =========================
+   9) HOOK UP EVENTS
+   ========================= */
+el("modeSelect").addEventListener("change", (e)=>setMode(e.target.value));
+el("directionSelect").addEventListener("change", (e)=>setDirection(e.target.value));
+el("tagFilter").addEventListener("change", (e)=>setTagFilter(e.target.value));
+el("shuffleBtn").addEventListener("click", shuffleDeck);
+
+el("flipBtn").addEventListener("click", revealOrFlip);
+el("nextBtn").addEventListener("click", next);
+el("prevBtn").addEventListener("click", prev);
+
+el("submitBtn").addEventListener("click", ()=>gradeAnswer(el("answerInput").value));
+el("answerInput").addEventListener("keydown", (e)=>{
+  if(e.key === "Enter") gradeAnswer(el("answerInput").value);
+});
+
+el("againBtn").addEventListener("click", ()=>rate(0));
+el("goodBtn").addEventListener("click", ()=>rate(1));
+el("easyBtn").addEventListener("click", ()=>rate(2));
+
+// keyboard shortcuts
+window.addEventListener("keydown", (e)=>{
+  if(e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.isContentEditable)) {
+    // allow Enter to submit in input; handled above
+    if(e.key === " " && e.target.tagName !== "INPUT"){
+      e.preventDefault(); revealOrFlip();
+    }
+    return;
+  }
+  if(e.key === " "){ e.preventDefault(); revealOrFlip(); }
+  if(e.key === "ArrowRight"){ next(); }
+  if(e.key === "ArrowLeft"){ prev(); }
+  if(e.key.toLowerCase() === "a"){ rate(0); }
+  if(e.key.toLowerCase() === "g"){ rate(1); }
+  if(e.key.toLowerCase() === "e"){ rate(2); }
+});
+
+// Reset progress
+el("resetProgressBtn").addEventListener("click", ()=>{
+  const ok = confirm("Reset all progress on this device? (This cannot be undone.)");
+  if(!ok) return;
+  localStorage.removeItem(STORAGE_KEY);
+  sessionStorage.removeItem(SESSION_KEY);
+  progress = loadProgress();
+  session = loadSession();
+  buildDeck();
+  render();
+});
+
+// Export / Import
+el("exportBtn").addEventListener("click", ()=>{
+  const payload = {
+    version: 1,
+    savedAt: new Date().toISOString(),
+    progress,
+    session
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "nursing-flashcards-progress.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+
+el("importBtn").addEventListener("click", ()=> el("importFile").click());
+el("importFile").addEventListener("change", async (e)=>{
+  const file = e.target.files?.[0];
+  if(!file) return;
+  try{
+    const txt = await file.text();
+    const obj = JSON.parse(txt);
+    if(!obj || typeof obj !== "object" || !obj.progress) throw new Error("Invalid file.");
+    progress = obj.progress;
+    session  = obj.session || loadSession();
+    // ensure shape
+    CARDS.forEach((c, idx) => {
+      if(!progress[idx]) progress[idx] = { ef: 2.5, interval: 0, due: 0, seen: 0, correct: 0, wrong: 0 };
+    });
+    saveProgress();
+    saveSession();
+    buildDeck();
+    render();
+    alert("Imported ✅");
+  }catch(err){
+    alert("Import failed: " + (err?.message || "Unknown error"));
+  }finally{
+    e.target.value = "";
+  }
+});
+
+/* =========================
+   10) INIT
+   ========================= */
+(function init(){
+  // Pretty: rename some tags to match filter options
+  // (we used "assessment" internally; map it into existing filter values where useful)
+  // Keep it simple: filters work on exact tag names only.
+  // You can add/edit tags in CARDS if you want more precise filtering.
+  buildDeck();
+  render();
+})();
+</script>
+</body>
+</html>
